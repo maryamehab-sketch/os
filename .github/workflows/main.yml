@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3 
+      - uses: actions/checkout@v4
 
-      - name: "docker login"
-        run: docker login --username ${{ secrets.DOCKER_USERNAME }} --password ${{ secrets.DOCKER_TOKEN }}
+      - name: Docker Login
+        run: echo "${{ secrets.DOCKER_TOKEN }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
 
-      - name: "building image"
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/os .
+      - name: Building Image
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/my-learning-journey:latest .
 
-      - name: "push to dockerhub"
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/os 
+      - name: Push to Docker Hub
+        run: docker push ${{ secrets.DOCKER_USERNAME }}/my-learning-journey:latest
